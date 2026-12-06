@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://c30pvnasimsn2"]
+
+[ext_resource type="Script" uid="uid://bnhfrd1qrp8a4" path="res://Scenes/Objects/dropped_item.gd" id="1_1k5q3"]
+[ext_resource type="Texture2D" uid="uid://dj2l6tr13dth6" path="res://Assets/Objects/Basic_Plants.png" id="2_0qbvc"]
+
+[sub_resource type="Gradient" id="Gradient_bf53h"]
+offsets = PackedFloat32Array(0.38679245, 1)
+colors = PackedColorArray(0.73161083, 0.7316106, 0.73161, 0.44705883, 1, 1, 1, 0.011764706)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wa6s4"]
+gradient = SubResource("Gradient_bf53h")
+width = 24
+height = 24
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bukkl"]
+
+[node name="DroppedItem" type="Area2D" unique_id=1147124304]
+script = ExtResource("1_1k5q3")
+metadata/_edit_group_ = true
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1949921126]
+position = Vector2(0, 4)
+texture = SubResource("GradientTexture2D_wa6s4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=212551202]
+texture = ExtResource("2_0qbvc")
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1146389208]
+shape = SubResource("CircleShape2D_bukkl")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://cmqj44uav0a1o"]
+
+[ext_resource type="Script" uid="uid://ckorpgrjgxhkl" path="res://Scenes/NPC/NPC_Wander.gd" id="1_p4i6d"]
+[ext_resource type="Texture2D" uid="uid://b0uf32ljwqujq" path="res://Assets/Characters/Free Cow Sprites.png" id="2_w54tv"]
+[ext_resource type="PackedScene" uid="uid://bsi4jnco53652" path="res://Scenes/Components/movement_component.tscn" id="3_5e5f0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2vekm"]
+atlas = ExtResource("2_w54tv")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yx171"]
+atlas = ExtResource("2_w54tv")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yhmtn"]
+atlas = ExtResource("2_w54tv")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0mevm"]
+atlas = ExtResource("2_w54tv")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w2501"]
+atlas = ExtResource("2_w54tv")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bukkl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2vekm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yx171")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yhmtn")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0mevm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w2501")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3sbvp"]
+size = Vector2(16.5, 13.5)
+
+[node name="Cow" type="CharacterBody2D" unique_id=547699578]
+motion_mode = 1
+script = ExtResource("1_p4i6d")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1440964197]
+sprite_frames = SubResource("SpriteFrames_bukkl")
+animation = &"walk"
+autoplay = "idle"
+frame_progress = 0.8167639
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=863627657]
+position = Vector2(-1.75, 6.75)
+shape = SubResource("RectangleShape2D_3sbvp")
+
+[node name="WalkTimer" type="Timer" parent="." unique_id=1072755513]
+wait_time = 0.5
+one_shot = true
+
+[node name="IdleTimer" type="Timer" parent="." unique_id=2111074880]
+one_shot = true
+
+[node name="MovementComponent" parent="." unique_id=597500750 instance=ExtResource("3_5e5f0")]
+
+[connection signal="timeout" from="WalkTimer" to="." method="_on_walk_timer_timeout"]
+[connection signal="timeout" from="IdleTimer" to="." method="_on_idle_timer_timeout"]
